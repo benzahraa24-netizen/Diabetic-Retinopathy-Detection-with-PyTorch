@@ -1,0 +1,36 @@
+# effb0_512.yaml — baseline configuration
+seed: 1337
+task: "multiclass"          # "multiclass" (0..4) or "binary" (referable >= 2)
+binary_positive_min_label: 2
+
+data:
+  train_csv: "data/train.csv"
+  val_csv:   "data/val.csv"
+  test_csv:  "data/test.csv"      # optional external test
+  img_col: "image_path"
+  label_col: "label"
+  num_classes: 5
+  input_size: 512
+  num_workers: 4
+  balance_strategy: "class_weights"  # "class_weights" | "focal" | "none"
+
+model:
+  backbone: "efficientnet_b0"        # any timm model, e.g. efficientnet_b3, resnet50, vit_small_patch16_224
+  pretrained: true
+  dropout: 0.2
+
+train:
+  batch_size: 16
+  epochs: 15
+  lr: 0.0001
+  weight_decay: 0.0001
+  scheduler: "cosine"
+  early_stop_patience: 5
+  mixed_precision: true
+  save_dir: "weights"
+  save_name: "best_effb0_512.pth"
+
+eval:
+  target_sensitivity: 0.90
+  plots_dir: "outputs/plots"
+  cam_dir: "outputs/cam"
